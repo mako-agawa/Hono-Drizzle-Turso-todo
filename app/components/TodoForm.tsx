@@ -26,7 +26,7 @@ export default function TodoForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col min-h-screen items-center justify-center gap-4"
+      className="flex flex-col bg-zinc-100 min-h-screen items-center justify-center gap-4"
     >
       <div className="flex flex-col">
         <label htmlFor="title">title</label>

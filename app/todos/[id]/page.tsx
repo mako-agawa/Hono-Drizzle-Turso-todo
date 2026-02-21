@@ -27,8 +27,8 @@ export default function TodoDetail() {
   if (!todo) return <p>Loading...</p>
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center">
-      <div className="bg-yellow-100 px-16 py-24 rounded-lg">
+    <div className="flex flex-col min-h-screen bg-zinc-100 items-center justify-center">
+      <div className="px-16 py-24 rounded-lg">
         <h1 className="text-2xl font-semibold mb-4">{todo.title}</h1>
         <p>{todo.description}</p>
       </div>

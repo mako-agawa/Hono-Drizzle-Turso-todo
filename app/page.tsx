@@ -16,7 +16,7 @@ export default function Home() {
   
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+    <div className="flex flex-col min-h-screen items-center justify-center bg-zinc-100 font-sans dark:bg-black">
       <h1 className="text-4xl font-semibold text-slate-600 mb-8">
         Next_Hono_project
       </h1>
