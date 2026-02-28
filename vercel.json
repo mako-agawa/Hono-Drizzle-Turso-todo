@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/ai/fetch-articles",
+      "schedule": "0 7 * * *"
+    }
+  ]
+}

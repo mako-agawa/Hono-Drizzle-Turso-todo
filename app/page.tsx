@@ -1,35 +1,73 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Todo } from '@/types/todo'
 import Link from 'next/link'
+import type { ArticleWithTags } from '@/types/article'
+import ArticleCard from '@/app/components/ArticleCard'
+import DailyArticleSection from '@/app/components/DailyArticleSection'
 
-export default function Home() {
-  const [todos, setTodos] = useState<Todo[]>([])
+export default function Dashboard() {
+  const [recentArticles, setRecentArticles] = useState<ArticleWithTags[]>([])
+
+  const loadRecent = () => {
+    fetch('/api/articles')
+      .then((res) => res.json())
+      .then((data) => setRecentArticles(data.slice(0, 6)))
+  }
 
   useEffect(() => {
-    fetch('/api/todos')
-      .then((res) => res.json())
-      .then((data) => setTodos(data))
+    loadRecent()
   }, [])
 
-  
+  const toggleCompleted = async (id: number) => {
+    await fetch(`/api/articles/${id}/completed`, { method: 'PATCH' })
+    loadRecent()
+  }
+
+  const toggleFavorited = async (id: number) => {
+    await fetch(`/api/articles/${id}/favorited`, { method: 'PATCH' })
+    loadRecent()
+  }
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center bg-zinc-100 font-sans dark:bg-black">
-      <h1 className="text-4xl font-semibold text-slate-600 mb-8">
-        Next_Hono_project
-      </h1>
-      <div className='bg-amber-400 rounded-lg px-4 py-2 shadow-md mb-8'>
-        <Link href='todos/new' className='font-bold'>Add Todo</Link>
+    <div className="space-y-8">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-zinc-800">Dashboard</h1>
+        <Link
+          href="/articles/new"
+          className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors"
+        >
+          New Article
+        </Link>
       </div>
-      <ul className="flex flex-col items-center justify-center">
-        {todos.map((todo) => (
-          <li key={todo.id}>
-            <Link href={`/todos/${todo.id}`}>{todo.title}</Link>
-          </li>
-        ))}
-      </ul>
+
+      <DailyArticleSection
+        onToggleCompleted={toggleCompleted}
+        onToggleFavorited={toggleFavorited}
+      />
+
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold text-zinc-800">Recent Articles</h2>
+          <Link href="/articles" className="text-sm text-blue-600 hover:underline">
+            View all
+          </Link>
+        </div>
+        {recentArticles.length === 0 ? (
+          <p className="text-sm text-zinc-400">No articles yet.</p>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {recentArticles.map((article) => (
+              <ArticleCard
+                key={article.id}
+                article={article}
+                onToggleCompleted={toggleCompleted}
+                onToggleFavorited={toggleFavorited}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   )
 }
